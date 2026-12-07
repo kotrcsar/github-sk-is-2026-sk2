@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj": {}
+    "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj": {}
   },
   "projects": {
-    "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj": {
+    "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj",
+        "projectUniqueName": "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj",
         "projectName": "program006a-10to2",
-        "projectPath": "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj",
+        "projectPath": "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj",
         "packagesPath": "C:\\Users\\Uzivatel19\\.nuget\\packages\\",
-        "outputPath": "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\obj\\",
+        "outputPath": "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program006a-10to2\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Uzivatel19\\AppData\\Roaming\\NuGet\\NuGet.Config"

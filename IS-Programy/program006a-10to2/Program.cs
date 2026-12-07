@@ -1,16 +1,15 @@
-﻿﻿Console.Clear();
+﻿Console.Clear();
 string again = "a";
 while(again.ToLower() == "a" )
 {
     Console.WriteLine();
     Console.Clear();
     Console.WriteLine("******************************************");
-    Console.WriteLine("**** Generátor - max a min - binární + obrazec *****");
+    Console.WriteLine("**** Generátor - max a min - binární *****");
     Console.WriteLine("******************************************");
     Console.WriteLine("************** Sára Kotrčová ***************");
     Console.WriteLine("******************************************");
     Console.WriteLine("******************************************");
-
 
     Console.Write("Zadejte počet generovaných (kladné celé číslo): ");
     int n;
@@ -35,7 +34,7 @@ while(again.ToLower() == "a" )
         Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez! Zadejte horní mez znovu: ");
     }
 
-  
+
     // Rekapitulace zadaných hodnot
     Console.WriteLine();
     Console.WriteLine("==================================");
@@ -44,14 +43,14 @@ while(again.ToLower() == "a" )
     Console.WriteLine("==================================");
     Console.WriteLine();
 
-    // jádro 
-    
-    // deklarace pole a alokace v paměti
+
+
+    // Deklarace pole a alokace v paměti
     int[] myRandNumbs = new int[n];
 
-    // inicializace generátoru náhodných čísel
+    // Inicializace generátoru náhodných čísel
     Random myRandNumb = new Random();
-    //Random MyRandNumb = new Random (50): //Pevný seed pro testovací účely
+    // Random myRandNumb = new Random(50); // Pevný seed pro testovací účely
 
     Console.WriteLine("Generovaná čísla: ");
     for(int i = 0; i < myRandNumbs.Length; i++ )
@@ -61,9 +60,12 @@ while(again.ToLower() == "a" )
         Console.Write($"{myRandNumbs[i]}; ");
     }
 
- // Hledání maxima, minima a jejich umístění
-    int max = myRandNumbs[0]; // předpokládáme, že nultý prvek v poli je maximem
-    int min = myRandNumbs[0]; // předpokládáme, že nultý prvek v poli je minimem
+
+    // jádro
+
+    // Hledání maxima, minima a jejich umístění
+    int max = myRandNumbs[0]; // Předpokládáme, že nultý prvek v poli je maximem
+    int min = myRandNumbs[0]; // Předpokládáme, že nultý prvek v poli je minimem
     int posMax = 0;
     int posMin = 0;
 
@@ -91,88 +93,48 @@ while(again.ToLower() == "a" )
     Console.WriteLine("==============================================");
     Console.WriteLine();
 
-     if (max == 0)
-        Console.Write($"Binární zápis maxima ({max}): 0")
-        else if (myRandNumbs[i] > 0)
-         positivenumbs++;
-        else
+    // převod maxima do binární (dvojkové) soustavy
 
-     int tempmax = max;
-
-        int 
-        int count = 0;
-
-
-        while(tempmax > 0)
-        {
-        remainders[count] = tempmax % 2;
-
-        tempmax = tempmax / 2;
-
-        count++;
-        }
-
-        for(int i = count-1; i >=0; i--)
-        {
-        Console.WriteLine($"Binární zápis maxima ({max})");
-        Console.WriteLine(remainders[i]);
-        }
-
-
-
-    Console.ForegroundColor = ConsoleColor.DarkMagenta;
-    if (max >= 3)
+    // Ošetření speciálních případů (nula a záporná čísla)
+    if(max == 0)
     {
-        // vnější cyklus řídí vykreslování jednotlivých řádků
-        for(int i = 0; i < max; i++) {
-        
-            int spaces = 0;
-            int stars = 0;
-
-            if(i < max / 2)
-            {
-                spaces = i;
-                stars = max  - (2 * i);
-            }
-            else 
-            {
-                // TO-DO - samostatně
-                // určit mezery
-                // určit hvězdičky
-                // bude nutné u hvězdiček řešit zda je max liché nebo sudé
-                
-            }
-
-            // Vykreslení úvodních mezer
-            for(int sp = 0; sp < spaces; sp++)
-            {
-                Console.Write(" ");
-            }
-
-
-            // Vykreslení hvězdiček
-            for(int st = 0; st < stars; st++)
-            {
-                Console.Write("*");
-            }
-
-            Console.WriteLine();
-
-       
-        }
-        Console.ResetColor();
-
+        Console.Write($"Binární zápis maxima ({max}): 0");
     }
-    else
+    else if(max < 0)
     {
-        // Nebudeme vykreslovat
-        Console.WriteLine("Maximum je menší než 3 => obrazec se nevykreslí");
+        Console.Write("Maximum je záporné číslo - nebudeme převádět.");   
+    }
+    else 
+    {
+
+        int tempMax = max;
+
+        int[] remainders = new int[32];
+        int count = 0; // počítadlo, kolik bitů (zbytků) jsme získali
+
+        // hlavní cyklus pro převod do binární soustavy
+        while(tempMax > 0)
+        {
+            // zbytek po dělení základem soustavy
+            remainders[count] = tempMax % 2;
+
+            // celočíselné dělení 2
+            tempMax = tempMax / 2;
+
+            // zvyšení počtu nalezených zbytků
+            count++; 
+        }
+
+        // Výpis zbytků, ale v opačném pořadí (od posledního k prvnímu)
+        Console.Write($"Binární zápis maxima ({max}): ");
+        for(int i = count-1; i >= 0; i--)
+        {
+            Console.Write(remainders[i]);
+        }
+        Console.WriteLine();
     }
 
-
-
-    // Konec jádra
-
+    // konec jádra
 
     // dotaz na opakování
     Console.WriteLine();
