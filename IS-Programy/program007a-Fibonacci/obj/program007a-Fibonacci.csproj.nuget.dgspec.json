@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj": {}
+    "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj": {}
   },
   "projects": {
-    "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj": {
+    "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj",
+        "projectUniqueName": "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj",
         "projectName": "program007a-Fibonacci",
-        "projectPath": "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj",
+        "projectPath": "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\program007a-Fibonacci.csproj",
         "packagesPath": "C:\\Users\\Uzivatel19\\.nuget\\packages\\",
-        "outputPath": "c:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\obj\\",
+        "outputPath": "C:\\aaa\\github-sk-is-2026-sk2\\IS-Programy\\program007a-Fibonacci\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Uzivatel19\\AppData\\Roaming\\NuGet\\NuGet.Config"

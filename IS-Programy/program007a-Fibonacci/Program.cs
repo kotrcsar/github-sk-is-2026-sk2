@@ -5,7 +5,7 @@ while(again.ToLower() == "a" )
     Console.WriteLine();
     Console.Clear();
     Console.WriteLine("******************************************");
-    Console.WriteLine("**** Generátor - max a min - binární *****");
+    Console.WriteLine("**** Generátor - max a min - Fibonacciho posloupnost *****");
     Console.WriteLine("******************************************");
     Console.WriteLine("************** Sára Kotrčová ***************");
     Console.WriteLine("******************************************");
@@ -92,6 +92,8 @@ while(again.ToLower() == "a" )
     Console.WriteLine($"Pozice prvního minima: {posMin}");
     Console.WriteLine("==============================================");
     Console.WriteLine();
+    Console.WriteLine($"Fibonacciho posloupnost: ");
+    Console.WriteLine();
 
     // převod maxima do binární (dvojkové) soustavy
 
@@ -109,30 +111,23 @@ while(again.ToLower() == "a" )
 
         int tempMax = max;
 
-        int[] remainders = new int[32];
-        int count = 0; // počítadlo, kolik bitů (zbytků) jsme získali
+        int[] fibonacci = new int[32];
+        fibonacci[0] = 0;
+        fibonacci[1] = 1;
 
-        // hlavní cyklus pro převod do binární soustavy
-        while(tempMax > 0)
+
+        for (int i = 2; tempMax > i; i++)
         {
-            // zbytek po dělení základem soustavy
-            remainders[count] = tempMax % 2;
+            fibonacci[i] = fibonacci[i - 1] + fibonacci[i - 2];
+        }   
 
-            // celočíselné dělení 2
-            tempMax = tempMax / 2;
-
-            // zvyšení počtu nalezených zbytků
-            count++; 
-        }
-
-        // Výpis zbytků, ale v opačném pořadí (od posledního k prvnímu)
-        Console.Write($"Binární zápis maxima ({max}): ");
-        for(int i = count-1; i >= 0; i--)
+        for (int i = 0; i < tempMax; i++)
         {
-            Console.Write(remainders[i]);
+            Console.Write(fibonacci[i]);
         }
         Console.WriteLine();
     }
+   
 
     // konec jádra
 
