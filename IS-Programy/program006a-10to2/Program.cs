@@ -1,103 +1,99 @@
-﻿string again = "a";
-
-while (again.ToLower() == "a")
+﻿﻿Console.Clear();
+string again = "a";
+while(again.ToLower() == "a" )
 {
-    Console.Clear();
-    Console.WriteLine("****************************");
-    Console.WriteLine("***** Generátor pseudonáhodných čísel *****");
-    Console.WriteLine("****************************");
-    Console.WriteLine("******* Sára Kotrčová ********");
-    Console.WriteLine("****************************");
     Console.WriteLine();
+    Console.Clear();
+    Console.WriteLine("******************************************");
+    Console.WriteLine("**** Generátor - max a min - binární + obrazec *****");
+    Console.WriteLine("******************************************");
+    Console.WriteLine("************** Sára Kotrčová ***************");
+    Console.WriteLine("******************************************");
+    Console.WriteLine("******************************************");
 
-    // Vstup pro počet generovaných čísel
-    Console.Write("Zadejte počet generovaných (celé číslo): ");
+
+    Console.Write("Zadejte počet generovaných (kladné celé číslo): ");
     int n;
-    while (!int.TryParse(Console.ReadLine(), out n) || n <= 0)
+    while(!int.TryParse(Console.ReadLine(), out n) || n<=0 )
     {
-        Console.Write("Nezadali jste kladné celé číslo. Zadejte první číslo znovu: ");
+        Console.Write("Nezadali jste celé kladné celé číslo! Zadejte počet čísel znovu: ");
     }
 
     // Vstup pro dolní mez
     Console.Write("Zadejte dolní mez (celé číslo): ");
-    int LowerBound;
-    while (!int.TryParse(Console.ReadLine(), out LowerBound))
+    int lowerBound;
+    while(!int.TryParse(Console.ReadLine(), out lowerBound))
     {
-        Console.Write("Nezadali jste celé kladné číslo. Zadejte poslední číslo znovu: ");
+        Console.Write("Nezadali jste celé číslo! Zadejte dolní mez znovu: ");
     }
 
     // Vstup pro horní mez
-    Console.Write("Zadejte horní mez (kladné celé číslo): ");
-    int UpperBound;
-    while (!int.TryParse(Console.ReadLine(), out UpperBound) || UpperBound < LowerBound)
+    Console.Write("Zadejte horní mez (celé číslo větší nebo rovno hodnotě pro dolní mez): ");
+    int upperBound;
+    while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound < lowerBound)
     {
-        Console.Write("Nezadali jste celé kladné číslo nebo je horní mez menší než dolní mez. Zadejte poslední číslo znovu: ");
+        Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez! Zadejte horní mez znovu: ");
     }
 
-   // Rekapitulace zadaných hodnot
+  
+    // Rekapitulace zadaných hodnot
     Console.WriteLine();
-    Console.WriteLine("====================================");
-    Console.WriteLine($"Počet pseudonáhodných čísel: {n}: Dolní mez: {LowerBound}; Horní mez: {UpperBound}");
-    Console.WriteLine("====================================");
+    Console.WriteLine("==================================");
+    // Výpis zadaných hodnot do jednoho řádku
+    Console.WriteLine($"Počet generovaných čísel: {n}; Dolní mez: {lowerBound}; Horní mez: {upperBound}");
+    Console.WriteLine("==================================");
     Console.WriteLine();
 
-    //deklerace pole a alokace v paměti
-    int [] myRanNumbs = new int [n];
+    // jádro 
+    
+    // deklarace pole a alokace v paměti
+    int[] myRandNumbs = new int[n];
 
-    //inicializace generátoru náhodných čísel
-    Random MyRandNumb = new Random ();
+    // inicializace generátoru náhodných čísel
+    Random myRandNumb = new Random();
     //Random MyRandNumb = new Random (50): //Pevný seed pro testovací účely
 
-    int negativenumbs = 0;
-    int positivenumbs = 0;
-    int zeroes = 0;
-
-    int evennumbs = 0;
-    int oddnumbs = 0;
-
-   
-   Console.Write("Generovaná čísla:");
-    for(int i = 0; i < myRanNumbs.Length; i++ )
+    Console.WriteLine("Generovaná čísla: ");
+    for(int i = 0; i < myRandNumbs.Length; i++ )
     {
-        //Generování i-tého náhodného čísla
-        myRanNumbs[i] = MyRandNumb.Next(LowerBound, UpperBound+1);
-        Console.Write($"{myRanNumbs[i]};");
-
-        if (myRanNumbs[i] < 0)
-         negativenumbs++;
-        else if (myRanNumbs[i] > 0)
-         positivenumbs++;
-        else
-         zeroes++;
-
-        if(myRanNumbs[i] % 2 == 0)
-        {
-        evennumbs++;
-        }
-        else
-        {
-        oddnumbs++;
-        }
-
-
+        // Generování i-tého náhodného čísla
+        myRandNumbs[i] = myRandNumb.Next(lowerBound, upperBound+1);
+        Console.Write($"{myRandNumbs[i]}; ");
     }
 
+ // Hledání maxima, minima a jejich umístění
+    int max = myRandNumbs[0]; // předpokládáme, že nultý prvek v poli je maximem
+    int min = myRandNumbs[0]; // předpokládáme, že nultý prvek v poli je minimem
+    int posMax = 0;
+    int posMin = 0;
 
+    for(int i = 1; i < n; i++)
+    {
+        if(myRandNumbs[i] > max)
+        {
+            max = myRandNumbs[i];
+            posMax = i;     
+        }
+
+        if(myRandNumbs[i] < min)
+        {
+            min = myRandNumbs[i];
+            posMin = i;
+        }
+    }
 
     Console.WriteLine();
-    Console.WriteLine("====================================");
+    Console.WriteLine("==============================================");
     Console.WriteLine($"Maximum: {max}");
-    Console.WriteLine($"Pozice prvního maxima: {posmax}");
+    Console.WriteLine($"Pozice prvního maxima: {posMax}");
     Console.WriteLine($"Minimum: {min}");
-    Console.WriteLine($"Pozice prvního minima: {posmin}");
-    Console.WriteLine("====================================");
+    Console.WriteLine($"Pozice prvního minima: {posMin}");
+    Console.WriteLine("==============================================");
     Console.WriteLine();
 
-
-
-        if (max == 0)
+     if (max == 0)
         Console.Write($"Binární zápis maxima ({max}): 0")
-        else if (myRanNumbs[i] > 0)
+        else if (myRandNumbs[i] > 0)
          positivenumbs++;
         else
 
@@ -124,12 +120,67 @@ while (again.ToLower() == "a")
 
 
 
+    Console.ForegroundColor = ConsoleColor.DarkMagenta;
+    if (max >= 3)
+    {
+        // vnější cyklus řídí vykreslování jednotlivých řádků
+        for(int i = 0; i < max; i++) {
+        
+            int spaces = 0;
+            int stars = 0;
+
+            if(i < max / 2)
+            {
+                spaces = i;
+                stars = max  - (2 * i);
+            }
+            else 
+            {
+                // TO-DO - samostatně
+                // určit mezery
+                // určit hvězdičky
+                // bude nutné u hvězdiček řešit zda je max liché nebo sudé
+                
+            }
+
+            // Vykreslení úvodních mezer
+            for(int sp = 0; sp < spaces; sp++)
+            {
+                Console.Write(" ");
+            }
 
 
- Console.WriteLine();
- Console.Write("Pro opakování programu stiskněte 'a' a potvrďte klávesou Enter: ");
- again = Console.ReadLine() ?? "";
+            // Vykreslení hvězdiček
+            for(int st = 0; st < stars; st++)
+            {
+                Console.Write("*");
+            }
 
- }
+            Console.WriteLine();
 
-  
+       
+        }
+        Console.ResetColor();
+
+    }
+    else
+    {
+        // Nebudeme vykreslovat
+        Console.WriteLine("Maximum je menší než 3 => obrazec se nevykreslí");
+    }
+
+
+
+    // Konec jádra
+
+
+    // dotaz na opakování
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("Pro opakování programu stiskněte klávesu a. Následně potvrďte klávesou Enter. ");
+    Console.WriteLine("Jakokouli jinou klávesou program ukončíte.");
+    Console.WriteLine();
+    Console.Write("Chcete program spustit znovu? ");
+    again = Console.ReadLine() ?? "";
+
+}   
