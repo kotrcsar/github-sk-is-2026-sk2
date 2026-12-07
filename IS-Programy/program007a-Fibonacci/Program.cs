@@ -92,38 +92,35 @@ while(again.ToLower() == "a" )
     Console.WriteLine($"Pozice prvního minima: {posMin}");
     Console.WriteLine("==============================================");
     Console.WriteLine();
-    Console.WriteLine($"Fibonacciho posloupnost: ");
+    Console.WriteLine($"Fibonacciho posloupnost (počet prvků: {max}): ");
     Console.WriteLine();
 
-    // převod maxima do binární (dvojkové) soustavy
 
     // Ošetření speciálních případů (nula a záporná čísla)
     if(max == 0)
     {
         Console.Write($"Binární zápis maxima ({max}): 0");
     }
-    else if(max < 0)
+   else 
     {
-        Console.Write("Maximum je záporné číslo - nebudeme převádět.");   
-    }
-    else 
-    {
-
-        int tempMax = max;
-
-        int[] fibonacci = new int[32];
+ 
+        long[] fibonacci = new long[max];
+        
         fibonacci[0] = 0;
-        fibonacci[1] = 1;
+        
+        if (max > 1)
+        {
+            fibonacci[1] = 1;
+        }
 
-
-        for (int i = 2; tempMax > i; i++)
+        for (int i = 2; i < max; i++)
         {
             fibonacci[i] = fibonacci[i - 1] + fibonacci[i - 2];
         }   
 
-        for (int i = 0; i < tempMax; i++)
+        for (int i = 0; i < max; i++)
         {
-            Console.Write(fibonacci[i]);
+            Console.Write($"{fibonacci[i]}; ");
         }
         Console.WriteLine();
     }
