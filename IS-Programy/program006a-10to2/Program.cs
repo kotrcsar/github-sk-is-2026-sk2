@@ -95,8 +95,8 @@ while (again.ToLower() == "a")
 
 
 
-        if (myRanNumbs[i] < 0)
-         negativenumbs++;
+        if (max == 0)
+        Console.Write($"Binární zápis maxima ({max}): 0")
         else if (myRanNumbs[i] > 0)
          positivenumbs++;
         else
